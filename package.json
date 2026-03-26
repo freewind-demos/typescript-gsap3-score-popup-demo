@@ -1,0 +1,15 @@
+{
+  "name": "typescript-gsap3-score-popup-demo",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "serve": "^14.0.0"
+  },
+  "dependencies": {
+    "gsap": "^3.12.0"
+  }
+}

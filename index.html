@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSAP3 得分弹出动画</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+    .hint {
+      color: #888;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .game-area {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      background: #16213e;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .gem {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: transform 0.1s;
+      user-select: none;
+    }
+    .gem:hover {
+      transform: scale(1.05);
+    }
+    .gem:active {
+      transform: scale(0.95);
+    }
+    .score-popup {
+      position: absolute;
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 2px 4px rgba(0,0,0,0.5);
+      pointer-events: none;
+      z-index: 100;
+    }
+    .score-display {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    .color-0 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .color-1 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .color-2 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .color-3 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    .color-4 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+  </style>
+</head>
+<body>
+  <h1>GSAP3 得分弹出动画</h1>
+  <p class="hint">点击宝石触发消除，查看得分弹出效果</p>
+  <div class="score-display">得分: <span id="score">0</span></div>
+  <div class="game-area" id="gameArea"></div>
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
